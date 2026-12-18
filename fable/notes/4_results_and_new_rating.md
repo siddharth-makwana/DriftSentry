@@ -66,3 +66,7 @@ Diagnosed (exploratory): the 11 credit-card carry misses in F6 and the 3 carry m
 Paper: 9 pages, new section F7 and Table VI. Totals: 23 predictions, 18 held, 3 failed (P1 one clause, P9 wording, P18), 2 untested (P6, P7). 6,510 runs.
 
 Rating: about 8/10 (clarity 8, honesty/rigour 8.5, evidence 7.5, novelty 6.5, scope 6). The claim is now narrower and better supported: large effect for abrupt attacks, larger with late labels, small for gradual ones.
+
+## Mannepalli (IJERET 2021) read on 2026-12-18: no overlap with our claim
+
+It evaluates a hybrid (MMD feature-drift gate + fallback cadence) and label latency 0-20 windows, on Covertype and a synthetic stream with gradual drift, measuring accuracy. It does not ask what a retrain does to the alarm's reference, does not sweep the change start across the schedule, and has no fraud data. Its references are tied to the deployed model, so it is a third example of the reset practice. Now cited in the introduction and related work. Rating stays about 8.
