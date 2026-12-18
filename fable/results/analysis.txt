@@ -1,0 +1,195 @@
+F1 runs 2880 streams 20
+
+F1 miss rate by offset
+offset                 -2   -1     0    1    2    3    4    5    6
+d trigger      mode                                               
+0 ADWIN-fraud  keep   0.0  0.0  0.15  0.0  0.0  0.0  0.0  0.0  0.0
+               reset  0.0  0.0  0.40  1.0  0.1  0.0  0.0  0.0  0.0
+  DDM-fraud    keep   0.0  0.0  0.10  0.0  0.0  0.0  0.0  0.0  0.1
+               reset  0.0  0.0  0.10  0.8  0.3  0.1  0.0  0.0  0.0
+  HDDM_A-fraud keep   0.0  0.0  0.00  0.0  0.0  0.0  0.0  0.0  0.0
+               reset  0.0  0.0  0.00  1.0  0.0  0.0  0.0  0.0  0.0
+  OURS         keep   0.0  0.0  0.00  0.0  0.0  0.0  0.0  0.0  0.0
+               reset  0.0  0.0  0.00  1.0  0.9  0.0  0.0  0.0  0.0
+2 ADWIN-fraud  keep   0.0  0.0  0.00  0.0  0.0  0.0  0.0  0.0  0.0
+               reset  0.2  1.0  1.00  1.0  0.1  0.0  0.0  0.3  1.0
+  DDM-fraud    keep   0.0  0.0  0.00  0.0  0.0  0.0  0.0  0.0  0.0
+               reset  0.1  0.8  0.80  0.8  0.1  0.1  0.2  0.1  0.7
+  HDDM_A-fraud keep   0.0  0.0  0.00  0.0  0.0  0.0  0.0  0.0  0.0
+               reset  0.0  1.0  1.00  1.0  0.0  0.0  0.0  0.0  1.0
+  OURS         keep   0.0  0.0  0.00  0.0  0.0  0.0  0.0  0.0  0.0
+               reset  0.0  1.0  1.00  1.0  0.9  0.0  0.0  0.0  1.0
+
+F1 recall by offset
+offset                   -2     -1      0      1      2      3      4      5      6
+d trigger      mode                                                                
+0 ADWIN-fraud  keep   0.802  0.790  0.817  0.800  0.799  0.794  0.775  0.795  0.779
+               reset  0.802  0.790  0.817  0.590  0.757  0.776  0.776  0.791  0.804
+  DDM-fraud    keep   0.804  0.808  0.817  0.807  0.798  0.800  0.789  0.794  0.795
+               reset  0.804  0.808  0.817  0.634  0.741  0.790  0.795  0.810  0.805
+  HDDM_A-fraud keep   0.814  0.812  0.817  0.813  0.804  0.811  0.805  0.810  0.804
+               reset  0.814  0.812  0.817  0.590  0.804  0.811  0.805  0.810  0.804
+  OURS         keep   0.814  0.812  0.817  0.813  0.804  0.811  0.805  0.810  0.804
+               reset  0.814  0.812  0.817  0.590  0.606  0.811  0.805  0.810  0.804
+2 ADWIN-fraud  keep   0.703  0.677  0.678  0.686  0.686  0.694  0.667  0.702  0.669
+               reset  0.703  0.587  0.586  0.586  0.650  0.673  0.668  0.702  0.591
+  DDM-fraud    keep   0.703  0.696  0.694  0.693  0.686  0.689  0.690  0.702  0.680
+               reset  0.703  0.599  0.604  0.610  0.661  0.668  0.667  0.702  0.622
+  HDDM_A-fraud keep   0.703  0.701  0.699  0.698  0.691  0.700  0.701  0.702  0.695
+               reset  0.703  0.587  0.586  0.586  0.691  0.700  0.701  0.702  0.591
+  OURS         keep   0.703  0.701  0.699  0.698  0.691  0.700  0.701  0.702  0.695
+               reset  0.703  0.587  0.586  0.586  0.592  0.700  0.701  0.702  0.591
+
+F1 overall
+                       miss  recall  missed_fraud  pre_alarms  retrains
+d trigger      mode                                                    
+0 ADWIN-fraud  keep   0.017   0.795       369.844       0.000     1.711
+               reset  0.167   0.767       419.583       0.000     1.544
+  DDM-fraud    keep   0.022   0.801       357.894       0.300     2.633
+               reset  0.144   0.778       399.656       0.511     2.639
+  HDDM_A-fraud keep   0.000   0.810       342.278       0.000     1.667
+               reset  0.111   0.785       386.356       0.000     1.556
+  OURS         keep   0.000   0.810       342.278       0.000     1.667
+               reset  0.211   0.763       426.856       0.000     1.456
+2 ADWIN-fraud  keep   0.000   0.685       566.433       0.000     2.044
+               reset  0.511   0.638       651.039       0.000     1.544
+  DDM-fraud    keep   0.000   0.693       552.339       0.100     2.100
+               reset  0.411   0.649       631.706       0.167     1.711
+  HDDM_A-fraud keep   0.000   0.699       541.256       0.000     2.000
+               reset  0.444   0.650       630.239       0.000     1.556
+  OURS         keep   0.000   0.699       541.256       0.000     2.000
+               reset  0.544   0.638       651.311       0.000     1.456
+F1 d=0 OURS          all      keep-reset miss -0.211 [-0.222,-0.194] n=20  recall +0.0468 [+0.0439,+0.0489]
+F1 d=0 OURS          zone     keep-reset miss -0.950 [-1.000,-0.875] n=20  recall +0.2104 [+0.1977,+0.2202]
+F1 d=0 OURS          outside  keep-reset miss +0.000 [+0.000,+0.000] n=20  recall +0.0000 [+0.0000,+0.0000]
+F1 d=0 HDDM_A-fraud  all      keep-reset miss -0.111 [-0.111,-0.111] n=20  recall +0.0248 [+0.0245,+0.0251]
+F1 d=0 HDDM_A-fraud  zone     keep-reset miss -0.500 [-0.500,-0.500] n=20  recall +0.1116 [+0.1101,+0.1131]
+F1 d=0 HDDM_A-fraud  outside  keep-reset miss +0.000 [+0.000,+0.000] n=20  recall +0.0000 [+0.0000,+0.0000]
+F1 d=0 DDM-fraud     all      keep-reset miss -0.122 [-0.167,-0.078] n=20  recall +0.0232 [+0.0102,+0.0352]
+F1 d=0 DDM-fraud     zone     keep-reset miss -0.550 [-0.700,-0.400] n=20  recall +0.1153 [+0.0813,+0.1491]
+F1 d=0 DDM-fraud     outside  keep-reset miss +0.000 [-0.029,+0.029] n=20  recall -0.0031 [-0.0127,+0.0056]
+F1 d=0 ADWIN-fraud   all      keep-reset miss -0.150 [-0.172,-0.128] n=20  recall +0.0277 [+0.0225,+0.0322]
+F1 d=0 ADWIN-fraud   zone     keep-reset miss -0.550 [-0.625,-0.500] n=20  recall +0.1265 [+0.1105,+0.1439]
+F1 d=0 ADWIN-fraud   outside  keep-reset miss -0.036 [-0.064,-0.014] n=20  recall -0.0005 [-0.0062,+0.0044]
+F1 d=2 OURS          all      keep-reset miss -0.544 [-0.556,-0.528] n=20  recall +0.0604 [+0.0592,+0.0614]
+F1 d=2 OURS          zone     keep-reset miss -0.975 [-1.000,-0.938] n=20  recall +0.1097 [+0.1071,+0.1119]
+F1 d=2 OURS          outside  keep-reset miss -0.200 [-0.200,-0.200] n=20  recall +0.0209 [+0.0206,+0.0212]
+F1 d=2 HDDM_A-fraud  all      keep-reset miss -0.444 [-0.444,-0.444] n=20  recall +0.0493 [+0.0488,+0.0498]
+F1 d=2 HDDM_A-fraud  zone     keep-reset miss -0.750 [-0.750,-0.750] n=20  recall +0.0848 [+0.0839,+0.0858]
+F1 d=2 HDDM_A-fraud  outside  keep-reset miss -0.200 [-0.200,-0.200] n=20  recall +0.0209 [+0.0206,+0.0212]
+F1 d=2 DDM-fraud     all      keep-reset miss -0.411 [-0.461,-0.350] n=20  recall +0.0442 [+0.0339,+0.0535]
+F1 d=2 DDM-fraud     zone     keep-reset miss -0.625 [-0.725,-0.500] n=20  recall +0.0740 [+0.0607,+0.0865]
+F1 d=2 DDM-fraud     outside  keep-reset miss -0.240 [-0.280,-0.210] n=20  recall +0.0204 [+0.0100,+0.0295]
+F1 d=2 ADWIN-fraud   all      keep-reset miss -0.511 [-0.544,-0.478] n=20  recall +0.0462 [+0.0421,+0.0505]
+F1 d=2 ADWIN-fraud   zone     keep-reset miss -0.775 [-0.812,-0.750] n=20  recall +0.0794 [+0.0732,+0.0853]
+F1 d=2 ADWIN-fraud   outside  keep-reset miss -0.300 [-0.360,-0.240] n=20  recall +0.0197 [+0.0152,+0.0241]
+
+F1 OURS miss by family
+offset                          -2   -1    0    1    2    3    4    5    6
+d family                mode                                              
+0 fake_merchant_billing keep   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+                        reset  0.0  0.0  0.0  1.0  0.9  0.0  0.0  0.0  0.0
+  small_transfer_ring   keep   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+                        reset  0.0  0.0  0.0  1.0  0.9  0.0  0.0  0.0  0.0
+2 fake_merchant_billing keep   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+                        reset  0.0  1.0  1.0  1.0  0.9  0.0  0.0  0.0  1.0
+  small_transfer_ring   keep   0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0
+                        reset  0.0  1.0  1.0  1.0  0.9  0.0  0.0  0.0  1.0
+
+F2 overall 240
+                              miss  delay  recall  new_recall  missed_fraud  pre_alarms  retrains
+segment arm                                                                                      
+W       HDDM_A-fraud|4|keep   0.00  0.000   0.355       0.001      2470.825       0.200     3.600
+        HDDM_A-fraud|4|reset  0.15  0.441   0.356       0.002      2467.625       0.700     3.475
+        OURS|0|reset          0.10  0.500   0.353       0.001      2481.325       0.675     1.700
+        OURS|4|keep           0.10  0.500   0.355       0.001      2473.425       0.675     3.475
+        OURS|4|reset          0.25  0.800   0.355       0.002      2472.050       0.550     3.100
+        none|4|keep           1.00    NaN   0.356       0.004      2464.400       0.000     2.750
+offset                  1    2    3    4
+arm                                     
+HDDM_A-fraud|4|keep   0.0  0.0  0.0  0.0
+HDDM_A-fraud|4|reset  0.3  0.0  0.1  0.2
+OURS|0|reset          0.0  0.0  0.0  0.4
+OURS|4|keep           0.0  0.0  0.0  0.4
+OURS|4|reset          0.5  0.0  0.0  0.5
+none|4|keep           1.0  1.0  1.0  1.0
+by actual windows since last retrain (exploratory)
+                      mean                      size                       
+since                  1.0  2.0  3.0  4.0  5.0   1.0   2.0   3.0   4.0  5.0
+arm                                                                        
+HDDM_A-fraud|4|keep   0.00  0.0  0.0  0.0  NaN  10.0  10.0  10.0  10.0  NaN
+HDDM_A-fraud|4|reset  0.46  0.0  0.0  0.0  NaN  13.0  10.0  11.0   6.0  NaN
+OURS|0|reset          0.57  0.0  0.0  0.0  0.0   7.0   5.0   5.0   5.0  3.0
+OURS|4|keep           0.27  0.0  0.0  0.0  NaN  15.0  10.0  10.0   5.0  NaN
+OURS|4|reset          0.71  0.0  0.0  0.0  NaN  14.0  10.0  10.0   6.0  NaN
+none|4|keep           1.00  1.0  1.0  1.0  NaN  10.0  10.0  10.0  10.0  NaN
+F2 OURS          all        keep-reset miss -0.150 [-0.275,-0.025] n=40  recall +0.0001 [-0.0013,+0.0016]
+     by seed only -0.150 [-0.225,-0.075] n=5
+F2 OURS          offsets1-2 keep-reset miss -0.250 [-0.450,-0.050] n=20  recall -0.0001 [-0.0029,+0.0028]
+     by seed only -0.250 [-0.250,-0.250] n=5
+F2 OURS          offsets3-4 keep-reset miss -0.050 [-0.200,+0.100] n=20  recall +0.0004 [+0.0001,+0.0007]
+     by seed only -0.050 [-0.200,+0.100] n=5
+F2 HDDM_A-fraud  all        keep-reset miss -0.150 [-0.275,-0.050] n=40  recall -0.0007 [-0.0016,+0.0001]
+     by seed only -0.150 [-0.200,-0.125] n=5
+F2 HDDM_A-fraud  offsets1-2 keep-reset miss -0.150 [-0.300,+0.000] n=20  recall -0.0008 [-0.0024,+0.0004]
+     by seed only -0.150 [-0.250,-0.050] n=5
+F2 HDDM_A-fraud  offsets3-4 keep-reset miss -0.150 [-0.300,+0.000] n=20  recall -0.0005 [-0.0016,+0.0004]
+     by seed only -0.150 [-0.250,-0.050] n=5
+
+F3 270
+                       gain  retr  alarms  recall
+family d arm                                     
+lgbm   0 Periodic-4  0.0589   4.0     0.0  0.5950
+         RECIPE      0.0591   4.1     0.2  0.5952
+         RECIPE-CAL  0.0591   4.1     0.2  0.5952
+       2 Periodic-4  0.0364   4.0     0.0  0.5700
+         RECIPE      0.0271   3.0     0.0  0.5563
+         RECIPE-CAL  0.0364   4.0     0.0  0.5700
+       4 Periodic-4  0.0254   4.0     0.0  0.5560
+         RECIPE      0.0142   2.0     0.0  0.5389
+         RECIPE-CAL  0.0254   4.0     0.8  0.5560
+rf     0 Periodic-4  0.0337   4.0     0.0  0.5720
+         RECIPE      0.0355   4.7     0.8  0.5748
+         RECIPE-CAL  0.0355   4.7     0.8  0.5748
+       2 Periodic-4  0.0188   4.0     0.0  0.5556
+         RECIPE      0.0145   3.0     0.8  0.5466
+         RECIPE-CAL  0.0188   4.0     1.0  0.5562
+       4 Periodic-4  0.0113   4.0     0.0  0.5471
+         RECIPE      0.0052   2.0     0.0  0.5362
+         RECIPE-CAL  0.0113   4.0     1.0  0.5471
+xgb    0 Periodic-4  0.0567   4.0     0.0  0.5917
+         RECIPE      0.0571   4.1     0.2  0.5922
+         RECIPE-CAL  0.0571   4.1     0.2  0.5922
+       2 Periodic-4  0.0350   4.0     0.0  0.5662
+         RECIPE      0.0254   3.0     0.0  0.5533
+         RECIPE-CAL  0.0351   4.0     0.1  0.5666
+       4 Periodic-4  0.0223   4.0     0.0  0.5515
+         RECIPE      0.0114   2.0     0.0  0.5353
+         RECIPE-CAL  0.0223   4.0     1.4  0.5515
+F3 rf   d=0 RECIPE-CAL - Periodic-4 +0.0018 [+0.0005,+0.0030] 6/10
+F3 rf   d=0 RECIPE-CAL - RECIPE     +0.0000 [+0.0000,+0.0000] 0/10
+F3 rf   d=0 RECIPE     - Periodic-4 +0.0018 [+0.0005,+0.0030] 6/10
+F3 rf   d=2 RECIPE-CAL - Periodic-4 +0.0000 [-0.0004,+0.0005] 6/10
+F3 rf   d=2 RECIPE-CAL - RECIPE     +0.0043 [+0.0031,+0.0055] 10/10
+F3 rf   d=2 RECIPE     - Periodic-4 -0.0043 [-0.0054,-0.0031] 0/10
+F3 rf   d=4 RECIPE-CAL - Periodic-4 +0.0000 [+0.0000,+0.0000] 0/10
+F3 rf   d=4 RECIPE-CAL - RECIPE     +0.0060 [+0.0048,+0.0072] 10/10
+F3 rf   d=4 RECIPE     - Periodic-4 -0.0060 [-0.0072,-0.0048] 0/10
+F3 lgbm d=0 RECIPE-CAL - Periodic-4 +0.0002 [-0.0002,+0.0006] 1/10
+F3 lgbm d=0 RECIPE-CAL - RECIPE     +0.0000 [+0.0000,+0.0000] 0/10
+F3 lgbm d=0 RECIPE     - Periodic-4 +0.0002 [-0.0002,+0.0006] 1/10
+F3 lgbm d=2 RECIPE-CAL - Periodic-4 +0.0000 [+0.0000,+0.0000] 0/10
+F3 lgbm d=2 RECIPE-CAL - RECIPE     +0.0094 [+0.0078,+0.0110] 10/10
+F3 lgbm d=2 RECIPE     - Periodic-4 -0.0094 [-0.0110,-0.0078] 0/10
+F3 lgbm d=4 RECIPE-CAL - Periodic-4 +0.0000 [+0.0000,+0.0000] 0/10
+F3 lgbm d=4 RECIPE-CAL - RECIPE     +0.0112 [+0.0095,+0.0130] 10/10
+F3 lgbm d=4 RECIPE     - Periodic-4 -0.0112 [-0.0130,-0.0095] 0/10
+F3 xgb  d=0 RECIPE-CAL - Periodic-4 +0.0004 [-0.0005,+0.0012] 1/10
+F3 xgb  d=0 RECIPE-CAL - RECIPE     +0.0000 [+0.0000,+0.0000] 0/10
+F3 xgb  d=0 RECIPE     - Periodic-4 +0.0004 [-0.0005,+0.0012] 1/10
+F3 xgb  d=2 RECIPE-CAL - Periodic-4 +0.0001 [-0.0001,+0.0003] 1/10
+F3 xgb  d=2 RECIPE-CAL - RECIPE     +0.0097 [+0.0074,+0.0120] 10/10
+F3 xgb  d=2 RECIPE     - Periodic-4 -0.0096 [-0.0120,-0.0072] 0/10
+F3 xgb  d=4 RECIPE-CAL - Periodic-4 +0.0000 [+0.0000,+0.0000] 0/10
+F3 xgb  d=4 RECIPE-CAL - RECIPE     +0.0108 [+0.0088,+0.0129] 10/10
+F3 xgb  d=4 RECIPE     - Periodic-4 -0.0108 [-0.0129,-0.0088] 0/10

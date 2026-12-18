@@ -1,0 +1,260 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\newcommand{\reset}{\textsc{reset}}
+\newcommand{\keep}{\textsc{keep}}
+
+\begin{document}
+
+\title{A Scheduled Retrain Is Not a Drift Alarm:\\ The Blind Zone in Hybrid Fraud-Model Retraining}
+
+\author{
+\IEEEauthorblockN{Somish Jain}
+\IEEEauthorblockA{\textit{SVKM's NMIMS}\\ Indore, India\\ jainsomish@gmail.com}
+\and
+\IEEEauthorblockN{Siddharth Makwana}
+\IEEEauthorblockA{\textit{SVKM's NMIMS}\\ Indore, India\\ siddharthmakwana4082@gmail.com}
+\and
+\IEEEauthorblockN{Nirmal Kumar Gupta}
+\IEEEauthorblockA{\textit{SVKM's NMIMS}\\ Indore, India\\ nirmalgpt@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Fraud teams commonly retrain on a schedule and add a drift alarm for sudden attacks. We show that the usual way of combining the two is unsafe: when a scheduled retrain resets the alarm's reference, the alarm cannot see an attack that starts around that retrain. For an alarm that needs $m$ reference windows and labels that arrive $d$ windows late, we predict a blind zone of $m+d$ windows in every schedule period, and we fixed that prediction in writing before testing it. On a simulated payment stream with injected attacks (20 streams per start day), a recall alarm that resets on schedule misses 95\% of attacks that start in the predicted zone and none outside it when labels are on time; three standard detectors show the same pattern. With labels two days late and a weekly schedule, the alarm is blind on four days in seven. Keeping the reference through scheduled retrains, and resetting it only when the alarm itself fired, removes every one of these misses at a cost of 0.2 to 0.5 extra retrains per run. On real card fraud (IEEE-CIS, a withheld fraud segment released at a chosen week) the rule cuts missed alarms from 25\% to 10\%, but the retrained model does not recover the new segment within four weeks, so recall does not improve there. We report that limit, one prediction that failed in its literal form, and a label-delay defect in our own earlier design that a calendar clock removes.
+\end{abstract}
+
+\begin{IEEEkeywords}
+fraud detection, concept drift, model retraining, drift detection, label delay, MLOps
+\end{IEEEkeywords}
+
+%========================================================================
+\section{Introduction}
+A card-fraud model is retrained every Sunday night. On Monday a new fraud ring starts work. The team also runs a drift alarm, built for exactly this case: it watches the share of fraud the model catches and calls for an immediate retrain when that share falls. The alarm stays silent, and the model misses half of all fraud until the following Sunday (Fig.~\ref{fig:trace}).
+
+The alarm did not fail because the attack was subtle. It failed because of what the Sunday retrain did to it. A drift alarm compares recent performance with a reference level. After a retrain the model is new, so the common practice is to discard the old reference and build a new one from the first windows the new model scores~\cite{regol2025,sadeghian2026rar}. If the attack starts while that reference is being built, the attacked windows \emph{become} the reference, and the alarm then sees nothing unusual.
+
+Combining a schedule with an alarm is the obvious design, because each covers the other's weakness: schedules handle slow decay, alarms handle sudden attacks. A recent large study of retraining policies evaluates only pure policies and names ``hybrid schemes (a periodic floor plus drift-triggered top-ups)'' as future work~\cite{dasari2026}. Cloud tooling already ships the combination; one widely used monitoring service lets a regularly retrained pipeline either carry over its previous baseline or replace it with a newly calculated one, without saying when each is safe~\cite{sagemaker_baseline}. We are not aware of a study that measures what the reset costs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_trace.pdf}
+\caption{One simulated payment stream. A scheduled retrain happens after day 20 and an attack starts on day 21. If the scheduled retrain resets the alarm's reference (dashed), the reference is rebuilt from attacked days and the alarm never fires; recall stays near 0.45 until the next scheduled retrain. If the reference is kept (solid), the alarm fires on day 21 and recall recovers the next day. An illustrative run from our earlier experiments (seed 5, 200 injected frauds per day).}
+\label{fig:trace}
+\end{figure}
+
+\textbf{Claim.} A scheduled retrain is not evidence of drift, so it should not reset the drift alarm. \emph{Reset the alarm only when the alarm itself fired.} We call the two behaviours \reset{} and \keep{}.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item A mechanism with a testable prediction: under \reset{}, an alarm that needs $m$ reference windows is blind to attacks that start in a zone of $m+d$ windows around each scheduled retrain, where $d$ is the label delay (Section~\ref{sec:mech}).
+\item A test of that prediction on simulated attacks whose start day is swept across the schedule, for four alarms and two label delays, with predictions fixed before the runs (Section~\ref{sec:f1}).
+\item A test with real fraud, where the effect on alarms holds and the effect on recall does not (Section~\ref{sec:f2}).
+\item A defect in our own earlier hybrid design under label delay, and evidence that counting calendar time removes it (Section~\ref{sec:f3}).
+\end{itemize}
+
+%========================================================================
+\section{Related Work}
+\textbf{When to retrain.} Cost-aware retraining weighs the cost of a stale model against the cost of a retrain~\cite{zliobaite2015,mahadevan2024}, and recent work learns or forecasts the retraining decision~\cite{regol2025}. Dasari~\cite{dasari2026} compares pure periodic and drift-triggered policies under budget and latency limits with immediate labels and leaves hybrids to future work. Sadeghian et al.~\cite{sadeghian2026rar} choose among retraining, alerting and rollback. In both of the designs whose details we could check, the detector is rebuilt after a model change: Regol et al.\ ``reset the algorithm with the dataset of the last retrained model''~\cite{regol2025}, and Sadeghian et al.\ suppress detection ``for a short burn-in after each model birth'' after which ``the detector re-baselines''~\cite{sadeghian2026rar}. Neither paper studies what that reset costs when the model change was scheduled, which is our question.
+
+\textbf{Retraining policies for fraud.} Fraud streams have delayed labels and strong class imbalance~\cite{dalpozzolo2015,dalpozzolo2018}, and incremental and transfer strategies have been compared on real card data~\cite{lebichot2021,pereira2025}. Abhale et al.~\cite{abhale2026}, a preprint that has not been peer reviewed, compare five maintenance policies on a public card-fraud data set in a single run with immediate labels. We differ in asking how a schedule and an alarm interact, in sweeping the attack start, and in modelling label delay.
+
+\textbf{Drift detectors.} DDM~\cite{gama2004ddm}, ADWIN~\cite{bifet2007adwin} and HDDM~\cite{frias2015hddm} monitor an error stream; class-conditional variants monitor minority-class recall~\cite{wang2013ddmoci,wang2018systematic}. Surveys cover the field~\cite{gama2014survey,bayram2022}. All of these define what happens after the detector fires. What should happen to the detector when the model is replaced for another reason is, as far as we can tell, left to the implementer.
+
+\textbf{Evaluation practice.} We follow time-aware evaluation~\cite{pendlebury2018} and report failed checks and failed predictions~\cite{kapoor2023}.
+
+%========================================================================
+\section{The Blind Zone}\label{sec:mech}
+\subsection{Setting}
+Transactions arrive in windows (days or weeks). Window $w$ is scored by the model active when it arrives; its labels arrive $d$ windows later. A \emph{schedule} retrains every $F$ windows on all labelled data. An \emph{alarm} watches labelled windows and, when it fires, forces an immediate retrain.
+
+Our alarm is a gated test on fraud recall. Let $r_k$ be the recall in labelled window $k$ and $r_{\mathrm{ref}}$ the pooled recall of the last three windows scored by the same model (at least $m=2$ are required). The alarm fires when a one-sided two-proportion $z$-test rejects at $z\ge 2.33$ \emph{and} $r_{\mathrm{ref}}-r_k\ge 0.10$. We also test three standard detectors, HDDM$_A$, DDM and ADWIN, each fed the per-transaction miss indicator of fraud cases (River~\cite{montiel2021river} defaults).
+
+\subsection{Two ways to combine them}
+An alarm-triggered retrain always resets the alarm: the drift it reported has been handled. The two policies differ only in what a \emph{scheduled} retrain does.
+\begin{itemize}
+\item \reset: the alarm is rebuilt. Windows scored by the old model are discarded, and the first $m$ windows of the new model form the new reference.
+\item \keep: the alarm is left alone. Its reference still describes the level before the retrain, and every window continues to be tested as its labels arrive.
+\end{itemize}
+\keep{} compares a new model with a reference from the old one. That is safe in one direction: a model retrained on more data should not catch \emph{less} fraud, so a drop of ten points against the old level is still a drop worth an alarm.
+
+\subsection{Prediction}
+Let a scheduled retrain happen at the end of window $w$ and let a step attack start at window $w+j$.
+
+\emph{Under \reset{}, the attack is hidden when $1-d \le j \le m$.} Two things cause it. (i) Windows $w-d+1,\dots,w$ were scored by the old model but their labels arrive after the retrain; the rebuilt alarm discards them, so an attack that started in them is never tested. (ii) Windows $w+1,\dots,w+m$ form the new reference. If the attack is already present in all of them, the reference is the attacked level. If it is present in only the last, the reference is diluted: with $m=2$, an attack that costs $\Delta$ recall and starts at $j=2$ shows an apparent drop of about $\Delta/2$ in the next window, below the gate unless $\Delta\ge 0.20$.
+
+The blind zone is therefore $m+d$ windows long and repeats every $F$ windows, so a fraction $\min\{1,(m+d)/F\}$ of all start times is hidden. With a weekly schedule on daily windows and $m=2$, that is two days in seven with immediate labels and four in seven with labels two days late. \emph{Under \keep{} there is no blind zone.}
+
+For detectors that update on every transaction the warm-up is shorter than one window, so we expected a narrower zone and did not predict its width.
+
+%========================================================================
+\section{Experimental Design}
+\subsection{Protocol fixed before the runs}
+The predictions, onsets, arms, seeds, metrics and pass rules for the three experiments below were written to a protocol file before any of them was run, and the file's hash and time were recorded. The file was not committed to a public repository beforehand, so this is a protocol fixed in advance, not a registered one. Every arm, seed and onset is reported. The analysis script was also written before the results existed.
+
+The predictions were: \textbf{P1}, our alarm under \reset{} misses more than half of the attacks at $j\in\{1,2\}$ for $d=0$ and at $j\in\{-1,0,1,2\}$ for $d=2$, and fewer than 15\% elsewhere; \textbf{P2}, under \keep{} it misses fewer than 15\% at every $j$; \textbf{P3}, for each other detector \keep{} misses no more than \reset{} overall; \textbf{P4}, on real fraud \keep{} misses fewer than \reset{}, mostly at offsets 1--2, with a smaller effect than in simulation; \textbf{P5}, a calendar clock removes the label-delay loss of our earlier design.
+
+\subsection{Data and models}
+\textbf{PaySim}~\cite{paysim2016} is a simulated mobile-money stream (6.36M transactions, 0.13\% fraud, 30 days). A Random Forest~\cite{breiman2001rf,pedregosa2011sklearn} of 300 trees is trained on the first 80\% and days 14--30 are replayed as daily windows. PaySim contains no new fraud pattern in that period, so we inject one: 100 frauds per day from the onset, from one of two families (small transfer rings; fake-merchant billing). PaySim scores are inflated by known simulator artifacts, so only differences between arms on the same stream are meaningful.
+
+\textbf{IEEE-CIS}~\cite{ieeecis2019} is real card-not-present e-commerce data (590{,}540 transactions, 3.5\% fraud, 26 weeks). The base model is trained on weeks 0--7 and weeks 8--25 are replayed weekly. The decision threshold is set once for recall of about 0.6 and frozen. We use Random Forest, LightGBM~\cite{ke2017lightgbm} and XGBoost~\cite{chen2016xgboost}.
+
+\textbf{Shared protocol.} Each window is scored before its labels are used. Every window is bootstrap-resampled per seed, and all arms see identical streams. Every retrain uses a fixed sample of the training period plus all labelled windows so far. Before the experiments we checked that the new experiment code reproduces eight runs of our earlier code exactly (identical true-positive counts and retrain times).
+
+\subsection{Units of analysis}
+An attack counts as \emph{missed} if no alarm fires within the onset window and the next $3+d$. Runs that share a stream are not independent, so intervals are 95\% bootstrap intervals over streams (seed $\times$ attack family) in F1 and over seed $\times$ onset in F2, and paired $t$-intervals over seeds in F3.
+
+%========================================================================
+\section{F1: Is the Blind Zone Where Predicted?}\label{sec:f1}
+\textbf{Design.} With $F=7$ the scheduled retrain falls at the end of day 20. The attack start is swept from day 18 to day 26 ($j=-2,\dots,6$) for 10 seeds and both attack families (20 streams per start day), four alarms, both policies and $d\in\{0,2\}$: 2{,}880 runs.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_offsets.pdf}
+\caption{Share of injected attacks that raise no alarm, by the day the attack starts relative to the scheduled retrain (20 streams per point). Dashed: the scheduled retrain resets the alarm. Solid: the alarm is kept. The grey band is the zone predicted before the runs for the gated recall test, $1-d\le j\le 2$. Top row: labels on time. Bottom row: labels two days late; the rise at day 6 belongs to the next scheduled retrain, at day 7.}
+\label{fig:offsets}
+\end{figure*}
+
+\textbf{The zone is where the mechanism puts it.} With labels on time, our alarm under \reset{} misses 20 of 20 attacks that start one day after the scheduled retrain and 18 of 20 that start two days after, and none at any other start day (Fig.~\ref{fig:offsets}, top left). With labels two days late the zone grows backwards by two days, as predicted: 20, 20, 20 and 18 of 20 missed at $j=-1,0,1,2$.
+
+\textbf{One clause of P1 failed.} We predicted fewer than 15\% missed outside the zone. At $d=2$, all 20 attacks that start at $j=6$ are missed. The protocol considered only the day-20 retrain; the schedule retrains again at the end of day 27, and $j=6$ is offset $-1$ from it. The miss is the same blind zone one period later and agrees with the $(m+d)/F$ formula, but we identified this only after seeing the result, so we count the clause as failed.
+
+\textbf{\keep{} removes the zone.} Under \keep{} our alarm misses no attack at any start day or delay (P2 holds). Table~\ref{tab:f1} gives the paired differences. Inside the zone, recall over the five days from onset is 0.21 higher with \keep{} at $d=0$ and 0.11 higher at $d=2$; outside the zone the two policies are identical at $d=0$.
+
+\textbf{The zone is not specific to our alarm.} HDDM$_A$, DDM and ADWIN show the same pattern (P3 holds for all three). Their zone at $d=0$ is one day, consistent with a warm-up shorter than a window, and at $d=2$ it covers $j=-1,0,1$. \keep{} brings HDDM$_A$ to zero misses and DDM and ADWIN to 2\% or less.
+
+\textbf{Cost.} \keep{} retrains more often because it raises alarms that \reset{} misses: 1.67 against 1.46 retrains per run at $d=0$, and 2.00 against 1.46 at $d=2$, for our alarm. Neither policy raised an alarm before the onset with our alarm, HDDM$_A$ or ADWIN.
+
+\begin{table}[t]
+\caption{F1: share of attacks missed over all nine start days, and the paired difference \keep{} $-$ \reset{} with 95\% bootstrap intervals over 20 streams. Recall is the mean over the five days from onset. A zero-width interval means every stream gave the same outcome.}
+\label{tab:f1}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llccll@{}}
+\toprule
+$d$ & Alarm & \reset & \keep & Missed, difference & Recall, difference\\
+\midrule
+0 & Gated recall & .211 & .000 & $-.211$ [$-.222$, $-.194$] & $+.047$ [.044, .049]\\
+  & HDDM$_A$     & .111 & .000 & $-.111$ [$-.111$, $-.111$] & $+.025$ [.025, .025]\\
+  & DDM          & .144 & .022 & $-.122$ [$-.167$, $-.078$] & $+.023$ [.010, .035]\\
+  & ADWIN        & .167 & .017 & $-.150$ [$-.172$, $-.128$] & $+.028$ [.023, .032]\\
+\midrule
+2 & Gated recall & .544 & .000 & $-.544$ [$-.556$, $-.528$] & $+.060$ [.059, .061]\\
+  & HDDM$_A$     & .444 & .000 & $-.444$ [$-.444$, $-.444$] & $+.049$ [.049, .050]\\
+  & DDM          & .411 & .000 & $-.411$ [$-.461$, $-.350$] & $+.044$ [.034, .054]\\
+  & ADWIN        & .511 & .000 & $-.511$ [$-.544$, $-.478$] & $+.046$ [.042, .051]\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{How far this goes.} The outcomes are close to deterministic because the injected attack is large (about a quarter of daily fraud) and the 20 streams are resamples of one simulated data set. F1 shows where the zone is and that it follows the mechanism. It does not show how often real attacks fall in it.
+
+%========================================================================
+\section{F2: Does It Happen With Real Fraud?}\label{sec:f2}
+\textbf{Design.} IEEE-CIS has no labelled attack onset, so we create one from real rows. All fraud of one product segment is removed from base training and from every week before a chosen onset, and released from the onset on. The transactions and weekly counts are real; only the onset is ours. Three candidate segments had to pass a check fixed in advance: a static model's recall over weeks 12--23 must be at least 0.15 lower with the segment present. Segment W passed (drop 0.280). Segment C (0.147) and segments H, R and S together (0.070) failed and were not used; C missed the bar by 0.003. The schedule is $F=4$ weeks, onsets are weeks 12--19, with 5 seeds, $d=0$, and six arms: 240 runs.
+
+\textbf{\keep{} misses fewer onsets.} Our alarm misses 10 of 40 onsets under \reset{} and 4 of 40 under \keep{}: a difference of $-0.15$ (95\% interval $-0.275$ to $-0.025$ over 40 seed--onset units; Table~\ref{tab:f2}). For onsets one or two weeks after a nominal scheduled retrain the miss rate falls from 0.25 to 0.00 ($-0.25$, interval $-0.45$ to $-0.05$); for later onsets it is 0.25 against 0.20. HDDM$_A$ misses 6 of 40 under \reset{} and none under \keep{}. P4 holds, and the effect is smaller than in simulation, as predicted. The sample is small: the main difference rests on six runs.
+
+\begin{table}[t]
+\caption{F2: real fraud segment W released at weeks 12--19 (5 seeds $\times$ 8 onsets). ``1 wk after retrain'' is the miss rate among runs whose onset came exactly one week after any retrain (exploratory).}
+\label{tab:f2}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Policy & Missed & 1 wk after retrain & Recall & Retrains\\
+\midrule
+Gated recall + schedule, \reset & .25 & 10/14 & .355 & 3.10\\
+Gated recall + schedule, \keep  & .10 & 4/15  & .355 & 3.48\\
+HDDM$_A$ + schedule, \reset     & .15 & 6/13  & .356 & 3.48\\
+HDDM$_A$ + schedule, \keep      & .00 & 0/10  & .355 & 3.60\\
+Gated recall alone              & .10 & 4/7   & .353 & 1.70\\
+Schedule alone                  & --  & --    & .356 & 2.75\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Every miss follows a retrain.} In an exploratory breakdown, every missed onset in every arm came exactly one week after a retrain; no onset two or more weeks after a retrain was missed. On this noisier stream the alarm also fires on natural drift before many onsets (0.55 to 0.68 alarms per run), which moves retrains away from the nominal schedule and explains the misses at nominal offset 4. The four misses that remain under \keep{} all follow an \emph{alarm-triggered} retrain, which resets the reference by design. \keep{} closes the blind zone after scheduled retrains only.
+
+\textbf{Recall does not improve.} This is the result we did not want. Mean recall is 0.355 under both policies (difference $+0.0001$, interval $-0.0013$ to $+0.0016$). The reason is that retraining does not help here: after retraining on up to four weeks that contain segment W fraud, every arm still catches less than 1.5\% of it. Segment W is hard for this model even without withholding; the base model trained on all data catches 17\% of W fraud against 80\% of the rest. So F2 supports the claim about alarms on real data, and says nothing about the recall benefit, which rests on F1 alone.
+
+%========================================================================
+\section{F3: A Defect in Our Own Design Under Label Delay}\label{sec:f3}
+An earlier version of this hybrid already kept the reference, and still lost to a plain four-week schedule on IEEE-CIS when labels were two weeks late. Reading its traces showed why. Its schedule counted \emph{labelled} windows of the current model, so each scheduled retrain came $d$ weeks late: three retrains in the stream at $d=2$ where the schedule made four.
+
+\textbf{Design.} We compare the plain schedule, the earlier hybrid (label clock) and the hybrid with a calendar clock, on natural IEEE-CIS drift with no withholding, for three model families, $d\in\{0,2,4\}$ and ten seeds not used before. The measure is the gain in mean weekly AUC-PR over a model that is never retrained.
+
+\textbf{The calendar clock removes the loss.} Table~\ref{tab:f3}: the label-clock hybrid loses 0.004 to 0.011 AUC-PR to the schedule at $d=2$ and $d=4$ in all three families (10 of 10 seeds each). With the calendar clock the difference is within $\pm0.0005$ in every case, inside the margin of $-0.005$ fixed in advance (P5 holds).
+
+\textbf{This is a tie, not a win.} On this stream the calendar-clock hybrid makes the same four retrains as the schedule; its alarm adds 0 to 0.7 retrains per run and no measurable gain. Natural IEEE-CIS drift is gradual, and a schedule already handles it. The hybrid is worth its complexity only where sudden attacks occur.
+
+\begin{table}[t]
+\caption{F3: AUC-PR gain over a static model on IEEE-CIS (10 new seeds), and the paired difference between the calendar-clock hybrid and the plain schedule with 95\% $t$-intervals.}
+\label{tab:f3}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+Model & $d$ & Schedule & Label clock & Calendar & Calendar $-$ schedule\\
+\midrule
+RF       & 0 & .0337 & .0355 & .0355 & $+.0018$ [$+.0005$, $+.0030$]\\
+         & 2 & .0188 & .0145 & .0188 & $+.0000$ [$-.0004$, $+.0005$]\\
+         & 4 & .0113 & .0052 & .0113 & $+.0000$ [$\phantom{+}.0000$, $\phantom{+}.0000$]\\
+LightGBM & 0 & .0589 & .0591 & .0591 & $+.0002$ [$-.0002$, $+.0006$]\\
+         & 2 & .0364 & .0271 & .0364 & $+.0000$ [$\phantom{+}.0000$, $\phantom{+}.0000$]\\
+         & 4 & .0254 & .0142 & .0254 & $+.0000$ [$\phantom{+}.0000$, $\phantom{+}.0000$]\\
+XGBoost  & 0 & .0567 & .0571 & .0571 & $+.0004$ [$-.0005$, $+.0012$]\\
+         & 2 & .0350 & .0254 & .0351 & $+.0001$ [$-.0001$, $+.0003$]\\
+         & 4 & .0223 & .0114 & .0223 & $+.0000$ [$\phantom{+}.0000$, $\phantom{+}.0000$]\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%========================================================================
+\section{What To Do}
+For a team that runs a schedule and an alarm together, the results support three rules.
+\begin{enumerate}
+\item \emph{Do not let a scheduled retrain reset the alarm.} Reset it only after it fires.
+\item \emph{Run the schedule on the calendar}, not on a count of labelled data, and keep testing every window as its labels arrive, whichever model scored it.
+\item \emph{Expect a blind week after every alarm-triggered retrain.} \keep{} does not cover it; a second alarm that needs no warm-up would be needed.
+\end{enumerate}
+If the alarm must be reset, the exposure can be estimated in advance as $(m+d)/F$ of all start times.
+
+%========================================================================
+\section{Limitations}
+\textbf{The recall benefit is shown only in simulation.} PaySim is synthetic and the attack is injected by us. On real fraud we show fewer missed alarms, not higher recall.
+
+\textbf{One real segment.} Only segment W passed the check; the two failures are reported above. The onset in F2 is chosen by us, so the stream is real data with an artificial start.
+
+\textbf{IEEE-CIS is not an untouched test set.} It was used in the earlier phases of this project, although the seeds in F3 are new and the F2 design had not been run before.
+
+\textbf{Step attacks.} The prediction is for an abrupt change. An attack that grows slowly dilutes any windowed reference, kept or not.
+
+\textbf{\keep{} can raise a false alarm} if a scheduled retrain makes the model worse on fraud. We did not observe this (no alarm before the onset in F1 for three of four alarms) but did not design a test for it.
+
+\textbf{Protocol.} The protocol for F1--F3 was fixed before the runs and hashed, not publicly registered. One clause of P1 failed and is reported. The protocols of two earlier experiments in the project repository entered version control in the same commit as their results, so their timing cannot be verified from the history.
+
+\textbf{Scale.} One simulated and one real data set, tree models only, and windows of a day or a week.
+
+%========================================================================
+\section{Conclusion}
+A schedule and a drift alarm are meant to cover each other. When the schedule resets the alarm, they do the opposite: each scheduled retrain opens a window of $m+d$ windows in which the alarm cannot see a new attack, and with late labels that window can cover most of the schedule period. Leaving the alarm's reference in place through scheduled retrains closes it. The rule is one line of logic, costs a fraction of a retrain per run, and applied to every detector we tried. Whether it also raises recall on real attacks remains open; our one real-data test could not answer that.
+
+\section*{Reproducibility}
+Code, the protocol file with its hash, per-window results for all 3{,}390 runs and the scripts that produce every number and figure are in the project repository.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs_crossref,refs_manual,refs_new}
+
+\end{document}
