@@ -49,3 +49,10 @@ F4 and F6 need `data_ext/bitcoinheist/BitcoinHeistData.csv` (UCI data set 526) a
 ## Before submitting
 - Read Mannepalli (IJERET, DOI 10.63282/3050-922X.IJERET-V2I1P116) for overlap; only its abstract was available.
 - Yang & Mathioudakis (ECML PKDD 2026, DOI 10.1007/978-3-032-37654-1_14) is unread and uncited.
+
+
+## Status update, 2026-12-18 evening
+
+F4 (BitcoinHeist) failed its data check and was not run. F5 (carry rule) and F6 (credit, debit, Visa segments of IEEE-CIS) are complete: `python code/analyse2.py`, `python code/analyse3.py`, `python code/fig3.py`. Outcomes for every prediction are in `notes/4_results_and_new_rating.md`. The paper (`paper/main.tex`, 8 pages) includes them. These results are not yet committed.
+
+F7 (stress tests: late labels, gradual attack, LightGBM; `protocol_4.md`) is also complete: `python code/grid3.py f7a|f7b|f7c`, `python code/analyse4.py`. The paper is 9 pages and includes it. Not yet committed.

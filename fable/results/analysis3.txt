@@ -1,0 +1,69 @@
+F6 runs 1440 units 240
+                     miss  delay  recall  new_recall  missed_fraud  pre_alarms  retrains
+arm                                                                                     
+HDDM_A-fraud|keep   0.071  0.045   0.426       0.284      2214.688       0.808     3.783
+HDDM_A-fraud|reset  0.196  0.218   0.414       0.261      2258.767       0.950     3.692
+OURS|carry          0.046  0.044   0.443       0.315      2140.583       0.404     3.700
+OURS|keep           0.154  0.103   0.415       0.267      2249.879       0.412     3.446
+OURS|reset          0.400  0.521   0.397       0.235      2317.083       0.425     3.071
+none|keep           1.000    NaN   0.397       0.244      2308.812       0.000     2.750
+                             miss  delay  recall  new_recall  missed_fraud  pre_alarms  retrains
+segment arm                                                                                     
+credit  HDDM_A-fraud|keep   0.112  0.070   0.527       0.459      1820.050       0.975     3.925
+        HDDM_A-fraud|reset  0.225  0.371   0.512       0.422      1877.738       1.100     3.888
+        OURS|carry          0.138  0.145   0.530       0.467      1809.888       0.088     3.462
+        OURS|keep           0.225  0.161   0.513       0.437      1862.675       0.088     3.362
+        OURS|reset          0.412  0.894   0.493       0.391      1939.638       0.125     3.000
+        none|keep           1.000    NaN   0.487       0.387      1955.525       0.000     2.750
+debit   HDDM_A-fraud|keep   0.100  0.042   0.375       0.149      2405.762       1.275     3.762
+        HDDM_A-fraud|reset  0.200  0.094   0.371       0.139      2426.025       1.350     3.700
+        OURS|carry          0.000  0.000   0.399       0.189      2305.412       1.088     3.912
+        OURS|keep           0.200  0.172   0.365       0.127      2451.662       1.112     3.475
+        OURS|reset          0.375  0.360   0.358       0.118      2472.175       1.112     3.212
+        none|keep           1.000    NaN   0.361       0.138      2446.000       0.000     2.750
+visa    HDDM_A-fraud|keep   0.000  0.025   0.374       0.243      2418.250       0.175     3.662
+        HDDM_A-fraud|reset  0.162  0.194   0.360       0.222      2472.538       0.400     3.488
+        OURS|carry          0.000  0.000   0.401       0.287      2306.450       0.038     3.725
+        OURS|keep           0.038  0.000   0.368       0.236      2435.300       0.038     3.500
+        OURS|reset          0.412  0.319   0.339       0.198      2539.438       0.038     3.000
+        none|keep           1.000    NaN   0.342       0.205      2524.912       0.000     2.750
+offset                 1     2     3     4
+arm                                       
+HDDM_A-fraud|keep   0.03  0.07  0.02  0.17
+HDDM_A-fraud|reset  0.23  0.08  0.20  0.27
+OURS|carry          0.05  0.02  0.03  0.08
+OURS|keep           0.13  0.02  0.07  0.40
+OURS|reset          0.72  0.33  0.10  0.45
+none|keep           1.00  1.00  1.00  1.00
+offset                  1      2      3      4
+arm                                           
+HDDM_A-fraud|keep   0.440  0.428  0.415  0.418
+HDDM_A-fraud|reset  0.413  0.427  0.404  0.413
+OURS|carry          0.444  0.447  0.441  0.440
+OURS|keep           0.422  0.429  0.406  0.404
+OURS|reset          0.370  0.410  0.406  0.401
+none|keep           0.356  0.396  0.418  0.418
+by actual weeks since last retrain (exploratory)
+                    mean                   size            
+since                1.0   2.0   3.0   4.0  1.0 2.0 3.0 4.0
+arm                                                        
+HDDM_A-fraud|keep   0.24  0.00  0.02  0.02   63  62  62  53
+HDDM_A-fraud|reset  0.61  0.01  0.00  0.00   75  67  54  44
+OURS|carry          0.04  0.02  0.03  0.11   74  60  60  46
+OURS|keep           0.32  0.10  0.03  0.11   74  62  60  44
+OURS|reset          0.90  0.40  0.03  0.00   77  62  60  41
+none|keep           1.00  1.00  1.00  1.00   60  60  60  60
+F6 all keep-reset         miss -0.246 [-0.304,-0.188] n=240  recall +0.0184 [+0.0145,+0.0227]  new_recall +0.0314 [+0.0242,+0.0390]  retrains +0.375 [+0.312,+0.438]
+F6 all carry-keep         miss -0.108 [-0.150,-0.071] n=240  recall +0.0281 [+0.0252,+0.0311]  new_recall +0.0478 [+0.0423,+0.0536]  retrains +0.254 [+0.192,+0.317]
+F6 all HDDM keep-reset    miss -0.125 [-0.171,-0.079] n=240  recall +0.0113 [+0.0071,+0.0157]  new_recall +0.0227 [+0.0150,+0.0310]  retrains +0.092 [+0.025,+0.163]
+F6 credit keep-reset      miss -0.188 [-0.300,-0.075] n=80  recall +0.0202 [+0.0125,+0.0284]  new_recall +0.0459 [+0.0297,+0.0624]  retrains +0.362 [+0.250,+0.475]
+F6 credit carry-keep      miss -0.087 [-0.150,-0.037] n=80  recall +0.0172 [+0.0120,+0.0227]  new_recall +0.0301 [+0.0205,+0.0407]  retrains +0.100 [+0.025,+0.175]
+F6 credit HDDM keep-reset miss -0.113 [-0.200,-0.025] n=80  recall +0.0154 [+0.0073,+0.0245]  new_recall +0.0370 [+0.0199,+0.0555]  retrains +0.037 [-0.050,+0.125]
+F6 debit keep-reset       miss -0.175 [-0.263,-0.100] n=80  recall +0.0062 [+0.0028,+0.0099]  new_recall +0.0098 [+0.0044,+0.0158]  retrains +0.263 [+0.175,+0.362]
+F6 debit carry-keep       miss -0.200 [-0.287,-0.113] n=80  recall +0.0345 [+0.0293,+0.0398]  new_recall +0.0620 [+0.0509,+0.0744]  retrains +0.438 [+0.300,+0.575]
+F6 debit HDDM keep-reset  miss -0.100 [-0.175,-0.037] n=80  recall +0.0043 [-0.0000,+0.0093]  new_recall +0.0098 [+0.0012,+0.0201]  retrains +0.062 [-0.050,+0.163]
+F6 visa keep-reset        miss -0.375 [-0.487,-0.275] n=80  recall +0.0289 [+0.0209,+0.0372]  new_recall +0.0384 [+0.0273,+0.0507]  retrains +0.500 [+0.388,+0.613]
+F6 visa carry-keep        miss -0.037 [-0.087,+0.000] n=80  recall +0.0327 [+0.0291,+0.0363]  new_recall +0.0513 [+0.0455,+0.0572]  retrains +0.225 [+0.138,+0.312]
+F6 visa HDDM keep-reset   miss -0.163 [-0.250,-0.087] n=80  recall +0.0141 [+0.0064,+0.0227]  new_recall +0.0213 [+0.0097,+0.0345]  retrains +0.175 [+0.025,+0.325]
+F6 offsets1-2 keep-reset  miss -0.450 [-0.542,-0.367] n=120  recall +0.0352 [+0.0286,+0.0420]  new_recall +0.0578 [+0.0461,+0.0697]  retrains +0.692 [+0.608,+0.775]
+F6 offsets3-4 keep-reset  miss -0.042 [-0.108,+0.025] n=120  recall +0.0017 [-0.0006,+0.0042]  new_recall +0.0049 [+0.0001,+0.0107]  retrains +0.058 [+0.008,+0.117]

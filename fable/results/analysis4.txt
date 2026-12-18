@@ -1,0 +1,139 @@
+
+===== f7a runs 480 units 120
+             miss  delay  recall  new_recall  missed_fraud  pre_alarms  retrains
+arm                                                                             
+OURS|carry  0.042  1.852   0.387       0.229      3210.300       0.275     4.217
+OURS|keep   0.100  1.944   0.370       0.197      3299.483       0.200     4.075
+OURS|reset  1.000    NaN   0.360       0.181      3340.058       0.000     3.250
+none|keep   1.000    NaN   0.360       0.181      3340.058       0.000     3.250
+                     miss  delay  recall  new_recall  missed_fraud  pre_alarms  retrains
+segment arm                                                                             
+credit  OURS|carry  0.125  2.086   0.477       0.381      2730.225       0.000     4.075
+        OURS|keep   0.125  2.086   0.461       0.348      2801.500       0.000     3.900
+        OURS|reset  1.000    NaN   0.450       0.326      2854.275       0.000     3.250
+        none|keep   1.000    NaN   0.450       0.326      2854.275       0.000     3.250
+debit   OURS|carry  0.000  1.525   0.347       0.117      3421.925       0.825     4.550
+        OURS|keep   0.175  1.758   0.330       0.087      3519.150       0.600     4.325
+        OURS|reset  1.000    NaN   0.328       0.083      3509.575       0.000     3.250
+        none|keep   1.000    NaN   0.328       0.083      3509.575       0.000     3.250
+visa    OURS|carry  0.000  1.975   0.339       0.189      3478.750       0.000     4.025
+        OURS|keep   0.000  1.975   0.319       0.157      3577.800       0.000     4.000
+        OURS|reset  1.000    NaN   0.302       0.135      3656.325       0.000     3.250
+        none|keep   1.000    NaN   0.302       0.135      3656.325       0.000     3.250
+offset         1     2     3     4
+arm                               
+OURS|carry  0.07  0.03  0.03  0.03
+OURS|keep   0.07  0.17  0.13  0.03
+OURS|reset  1.00  1.00  1.00  1.00
+none|keep   1.00  1.00  1.00  1.00
+by actual weeks since last retrain (exploratory)
+            mean                   size            
+since        1.0   2.0   3.0   4.0  1.0 2.0 3.0 4.0
+arm                                                
+OURS|carry  0.06  0.03  0.03  0.04   34  30  30  26
+OURS|keep   0.18  0.13  0.03  0.04   34  30  30  26
+OURS|reset  1.00  1.00  1.00  1.00   30  30  30  30
+none|keep   1.00  1.00  1.00  1.00   30  30  30  30
+f7a all keep-reset         miss -0.900 [-0.950,-0.842] n=120  recall +0.0101 [+0.0064,+0.0139]  retrains +0.825 [+0.725,+0.925]
+f7a all carry-keep         miss -0.058 [-0.100,-0.017] n=120  recall +0.0174 [+0.0149,+0.0199]  retrains +0.142 [+0.083,+0.208]
+f7a credit keep-reset      miss -0.875 [-0.975,-0.750] n=40  recall +0.0113 [+0.0039,+0.0188]  retrains +0.650 [+0.500,+0.800]
+f7a credit carry-keep      miss +0.000 [+0.000,+0.000] n=40  recall +0.0154 [+0.0102,+0.0213]  retrains +0.175 [+0.075,+0.300]
+f7a debit keep-reset       miss -0.825 [-0.925,-0.700] n=40  recall +0.0020 [-0.0036,+0.0075]  retrains +1.075 [+0.875,+1.275]
+f7a debit carry-keep       miss -0.175 [-0.300,-0.075] n=40  recall +0.0168 [+0.0129,+0.0210]  retrains +0.225 [+0.100,+0.350]
+f7a visa keep-reset        miss -1.000 [-1.000,-1.000] n=40  recall +0.0171 [+0.0116,+0.0227]  retrains +0.750 [+0.600,+0.875]
+f7a visa carry-keep        miss +0.000 [+0.000,+0.000] n=40  recall +0.0199 [+0.0172,+0.0228]  retrains +0.025 [+0.000,+0.075]
+f7a P17 reset d2-d0        miss +0.617 [+0.533,+0.700] n=120  recall -0.0373 [-0.0473,-0.0275]  retrains +0.167 [+0.092,+0.242]
+
+===== f7b runs 480 units 120
+             miss  delay  recall  new_recall  missed_fraud  pre_alarms  retrains
+arm                                                                             
+OURS|carry  0.075  0.658   0.467       0.326      2410.025       0.417     4.358
+OURS|keep   0.108  0.822   0.455       0.304      2471.617       0.433     3.575
+OURS|reset  0.083  1.582   0.451       0.299      2481.867       0.450     3.533
+none|keep   1.000    NaN   0.447       0.298      2491.142       0.000     3.250
+                     miss  delay  recall  new_recall  missed_fraud  pre_alarms  retrains
+segment arm                                                                             
+credit  OURS|carry  0.225  1.742   0.544       0.498      2097.850       0.075     3.825
+        OURS|keep   0.300  1.929   0.533       0.481      2141.750       0.075     3.400
+        OURS|reset  0.175  2.758   0.531       0.477      2149.525       0.125     3.500
+        none|keep   1.000    NaN   0.525       0.467      2175.025       0.000     3.250
+debit   OURS|carry  0.000  0.325   0.432       0.193      2597.200       1.125     4.825
+        OURS|keep   0.000  0.650   0.420       0.168      2660.250       1.175     3.800
+        OURS|reset  0.000  1.100   0.421       0.169      2655.925       1.175     3.750
+        none|keep   1.000    NaN   0.414       0.173      2670.125       0.000     3.250
+visa    OURS|carry  0.000  0.150   0.426       0.288      2535.025       0.050     4.425
+        OURS|keep   0.025  0.205   0.410       0.261      2612.850       0.050     3.525
+        OURS|reset  0.075  1.054   0.401       0.251      2640.150       0.050     3.350
+        none|keep   1.000    NaN   0.402       0.255      2628.275       0.000     3.250
+offset         1     2     3     4
+arm                               
+OURS|carry  0.13  0.07  0.07  0.03
+OURS|keep   0.13  0.07  0.07  0.17
+OURS|reset  0.07  0.07  0.00  0.20
+none|keep   1.00  1.00  1.00  1.00
+by actual weeks since last retrain (exploratory)
+            mean                   size            
+since        1.0   2.0   3.0   4.0  1.0 2.0 3.0 4.0
+arm                                                
+OURS|carry  0.11  0.07  0.07  0.04   36  30  30  24
+OURS|keep   0.22  0.06  0.07  0.05   36  32  30  22
+OURS|reset  0.21  0.06  0.00  0.00   38  32  30  20
+none|keep   1.00  1.00  1.00  1.00   30  30  30  30
+f7b all keep-reset         miss +0.025 [-0.025,+0.075] n=120  recall +0.0038 [+0.0012,+0.0067]  retrains +0.042 [-0.017,+0.100]
+f7b all carry-keep         miss -0.033 [-0.067,-0.008] n=120  recall +0.0126 [+0.0102,+0.0151]  retrains +0.783 [+0.692,+0.883]
+f7b credit keep-reset      miss +0.125 [+0.000,+0.250] n=40  recall +0.0020 [-0.0008,+0.0054]  retrains -0.100 [-0.200,-0.025]
+f7b credit carry-keep      miss -0.075 [-0.175,+0.000] n=40  recall +0.0109 [+0.0075,+0.0146]  retrains +0.425 [+0.275,+0.575]
+f7b debit keep-reset       miss +0.000 [+0.000,+0.000] n=40  recall -0.0004 [-0.0029,+0.0022]  retrains +0.050 [+0.000,+0.125]
+f7b debit carry-keep       miss +0.000 [+0.000,+0.000] n=40  recall +0.0117 [+0.0074,+0.0161]  retrains +1.025 [+0.850,+1.175]
+f7b visa keep-reset        miss -0.050 [-0.125,+0.000] n=40  recall +0.0097 [+0.0032,+0.0167]  retrains +0.175 [+0.075,+0.300]
+f7b visa carry-keep        miss -0.025 [-0.075,+0.000] n=40  recall +0.0153 [+0.0108,+0.0200]  retrains +0.900 [+0.775,+1.000]
+
+===== f7c runs 480 units 120
+             miss  delay  recall  new_recall  missed_fraud  pre_alarms  retrains
+arm                                                                             
+OURS|carry  0.025  0.051   0.406       0.253      2303.525       0.675     3.933
+OURS|keep   0.092  0.101   0.377       0.210      2411.825       0.442     3.492
+OURS|reset  0.408  0.380   0.357       0.180      2481.883       0.433     3.058
+none|keep   1.000    NaN   0.354       0.185      2485.400       0.000     2.750
+                     miss  delay  recall  new_recall  missed_fraud  pre_alarms  retrains
+segment arm                                                                             
+credit  OURS|carry  0.050  0.132   0.485       0.347      2016.975       0.725     3.875
+        OURS|keep   0.175  0.152   0.459       0.304      2109.225       0.550     3.525
+        OURS|reset  0.400  0.458   0.438       0.262      2177.175       0.450     3.075
+        none|keep   1.000    NaN   0.424       0.254      2218.600       0.000     2.750
+debit   OURS|carry  0.000  0.000   0.379       0.171      2392.750       0.500     3.900
+        OURS|keep   0.025  0.103   0.350       0.128      2505.500       0.325     3.475
+        OURS|reset  0.400  0.333   0.339       0.116      2547.450       0.375     3.050
+        none|keep   1.000    NaN   0.339       0.127      2536.225       0.000     2.750
+visa    OURS|carry  0.025  0.026   0.354       0.242      2500.850       0.800     4.025
+        OURS|keep   0.075  0.054   0.322       0.200      2620.750       0.450     3.475
+        OURS|reset  0.425  0.348   0.295       0.163      2721.025       0.475     3.050
+        none|keep   1.000    NaN   0.298       0.174      2701.375       0.000     2.750
+offset         1     2     3     4
+arm                               
+OURS|carry  0.03  0.00  0.03  0.03
+OURS|keep   0.07  0.00  0.07  0.23
+OURS|reset  0.80  0.27  0.07  0.50
+none|keep   1.00  1.00  1.00  1.00
+by actual weeks since last retrain (exploratory)
+            mean                 size            
+since        1.0   2.0  3.0  4.0  1.0 2.0 3.0 4.0
+arm                                              
+OURS|carry  0.05  0.03  0.0  0.0   38  34  27  21
+OURS|keep   0.22  0.09  0.0  0.0   36  32  29  23
+OURS|reset  0.92  0.39  0.0  0.0   40  31  30  19
+none|keep   1.00  1.00  1.0  1.0   30  30  30  30
+f7c all keep-reset         miss -0.317 [-0.408,-0.225] n=120  recall +0.0200 [+0.0130,+0.0272]  retrains +0.433 [+0.350,+0.525]
+f7c all carry-keep         miss -0.067 [-0.117,-0.017] n=120  recall +0.0287 [+0.0240,+0.0335]  retrains +0.442 [+0.342,+0.550]
+f7c credit keep-reset      miss -0.225 [-0.400,-0.075] n=40  recall +0.0208 [+0.0057,+0.0359]  retrains +0.450 [+0.300,+0.600]
+f7c credit carry-keep      miss -0.125 [-0.225,-0.025] n=40  recall +0.0263 [+0.0158,+0.0380]  retrains +0.350 [+0.175,+0.525]
+f7c debit keep-reset       miss -0.375 [-0.525,-0.225] n=40  recall +0.0117 [+0.0055,+0.0187]  retrains +0.425 [+0.275,+0.575]
+f7c debit carry-keep       miss -0.025 [-0.075,+0.000] n=40  recall +0.0285 [+0.0238,+0.0334]  retrains +0.425 [+0.275,+0.600]
+f7c visa keep-reset        miss -0.350 [-0.500,-0.200] n=40  recall +0.0273 [+0.0152,+0.0405]  retrains +0.425 [+0.275,+0.575]
+f7c visa carry-keep        miss -0.050 [-0.150,+0.050] n=40  recall +0.0313 [+0.0233,+0.0387]  retrains +0.550 [+0.375,+0.725]
+static LightGBM recall before / from onset
+post     False  True 
+segment              
+credit   0.491  0.252
+debit    0.555  0.237
+visa     0.520  0.158
